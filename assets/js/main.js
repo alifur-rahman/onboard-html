@@ -402,4 +402,175 @@
         });
     };
 
+    // ===== SEARCHABLE SELECT =====
+    document.querySelectorAll('.searchable-select').forEach(container => {
+        const control = container.querySelector('.ss-control');
+        const dropdown = container.querySelector('.ss-dropdown');
+        const searchInput = container.querySelector('.ss-search input');
+        const options = container.querySelectorAll('.ss-option');
+        const placeholder = container.querySelector('.ss-placeholder');
+
+        control.addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.querySelectorAll('.searchable-select.open').forEach(s => {
+                if (s !== container) s.classList.remove('open');
+            });
+            container.classList.toggle('open');
+            if (container.classList.contains('open')) {
+                setTimeout(() => searchInput?.focus(), 50);
+            }
+        });
+
+        document.addEventListener('click', function() {
+            container.classList.remove('open');
+        });
+
+        dropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        options.forEach(opt => {
+            opt.addEventListener('click', function() {
+                options.forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                placeholder.textContent = this.textContent;
+                placeholder.style.color = 'var(--gray-900)';
+                container.classList.remove('open');
+                container.dataset.value = this.dataset.value;
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const q = this.value.toLowerCase();
+                options.forEach(o => {
+                    o.style.display = o.textContent.toLowerCase().includes(q) ? '' : 'none';
+                });
+            });
+        }
+    });
+
+    // ===== TAG INPUT =====
+    document.querySelectorAll('.tag-input-wrapper').forEach(wrapper => {
+        const input = wrapper.querySelector('.tag-input');
+        const container = wrapper.querySelector('.tags-container');
+
+        function addTag(text) {
+            const tag = text.trim();
+            if (!tag) return;
+            const existing = container.querySelectorAll('.tag');
+            for (let t of existing) {
+                if (t.textContent.replace(/×/g, '').trim().toLowerCase() === tag.toLowerCase()) return;
+            }
+            const tagEl = document.createElement('span');
+            tagEl.className = 'tag';
+            tagEl.innerHTML = tag + '<span class="tag-remove">&times;</span>';
+            tagEl.querySelector('.tag-remove').addEventListener('click', function() {
+                tagEl.remove();
+            });
+            container.appendChild(tagEl);
+        }
+
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                const val = this.value.replace(/,/g, '').trim();
+                if (val) {
+                    addTag(val);
+                    this.value = '';
+                }
+            }
+        });
+
+        input.addEventListener('blur', function() {
+            const val = this.value.replace(/,/g, '').trim();
+            if (val) {
+                addTag(val);
+                this.value = '';
+            }
+        });
+
+        wrapper.addEventListener('click', function(e) {
+            if (e.target === wrapper || e.target === container) {
+                input.focus();
+            }
+        });
+    });
+
+    // ===== POSITION DETAIL =====
+    window.openPositionDetail = function(title, dept, headcount, filled, status, priority) {
+        document.getElementById('posTitle').textContent = title;
+        document.getElementById('posDept').textContent = dept;
+        document.getElementById('posHeadcount').textContent = headcount;
+        document.getElementById('posFilled').textContent = filled;
+        document.getElementById('posVacancies').textContent = headcount - filled;
+        document.getElementById('posStatus').innerHTML = '<span class="badge badge-' +
+            (status === 'Active' ? 'in-progress' : status.toLowerCase()) + '">' + status + '</span>';
+        document.getElementById('posPriority').innerHTML = '<span class="badge badge-' +
+            (priority === 'High' ? 'terminate' : priority === 'Medium' ? 'extend' : 'pending') + '">' + priority + '</span>';
+
+        const initials = title.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        document.getElementById('posAvatar').textContent = initials;
+
+        openModal('positionDetailModal');
+    };
+
+    // ===== REQUISITION SUBMIT =====
+    window.submitRequisition = function() {
+        const form = document.getElementById('requisitionForm');
+        if (!form) return;
+
+        const requiredFields = form.querySelectorAll('[required]');
+        let valid = true;
+        requiredFields.forEach(f => {
+            if (!f.value || f.value.trim() === '') {
+                f.style.borderColor = 'var(--danger)';
+                valid = false;
+                f.addEventListener('input', function() { this.style.borderColor = ''; }, { once: true });
+            }
+        });
+
+        const deptSelect = form.querySelector('.searchable-select');
+        if (!deptSelect.dataset.value) {
+            deptSelect.querySelector('.ss-control').style.borderColor = 'var(--danger)';
+            valid = false;
+        }
+
+        if (!valid) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        const skills = [];
+        form.querySelectorAll('#skillsTagInput .tag').forEach(t => {
+            skills.push(t.textContent.replace(/×/g, '').trim());
+        });
+
+        if (skills.length === 0) {
+            form.querySelector('#skillsTagInput').style.borderColor = 'var(--danger)';
+            alert('Please add at least one required skill.');
+            return;
+        }
+
+        const submitBtn = form.closest('.modal-requisition').querySelector('.btn-primary');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Processing...';
+
+        setTimeout(() => {
+            alert('Job requisition created successfully!\n\nIn production, this will:\n- Save to the requisitions table\n- Notify the hiring manager\n- Post to the recruitment pipeline');
+            closeModal('createRequisitionModal');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '✓ Create Requisition';
+            form.reset();
+            form.querySelectorAll('.tag').forEach(t => t.remove());
+            form.querySelectorAll('.ss-option.selected').forEach(o => o.classList.remove('selected'));
+            form.querySelectorAll('.ss-placeholder').forEach(p => {
+                p.textContent = 'Select department';
+                p.style.color = '';
+            });
+            form.querySelectorAll('.searchable-select').forEach(s => delete s.dataset.value);
+            requiredFields.forEach(f => f.style.borderColor = '');
+        }, 1500);
+    };
+
 })();
