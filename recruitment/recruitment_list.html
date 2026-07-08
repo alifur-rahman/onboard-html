@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Pipeline - ERP HRIS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">ERP</div>
+        <div><span>HRIS</span><small>Employee Lifecycle</small></div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Lifecycle</div>
+        <a href="../index.html"><span class="icon">📊</span><span>Dashboard</span></a>
+        <div class="nav-label">Stage 1</div>
+        <a href="recruitment_list.html" class="active"><span class="icon">🎯</span><span>Recruitment</span><span class="badge">8</span></a>
+        <div class="nav-label">Stage 2</div>
+        <a href="../offer_letter/offer_letter_list.html"><span class="icon">📄</span><span>Offer Letter</span><span class="badge">3</span></a>
+        <div class="nav-label">Stage 3</div>
+        <a href="../joining/joining_list.html"><span class="icon">🚪</span><span>Joining</span><span class="badge">2</span></a>
+        <div class="nav-label">Stage 4</div>
+        <a href="../employee_master/employee_master_list.html"><span class="icon">👤</span><span>Employee Master</span></a>
+        <div class="nav-label">Stage 5</div>
+        <a href="../probation/probation_list.html"><span class="icon">📝</span><span>Probation Appraisal</span><span class="badge">12</span></a>
+        <a href="../probation/probation_approve.html"><span class="icon">✅</span><span>Pending Approval</span><span class="badge">5</span></a>
+        <div class="nav-label">Stage 6</div>
+        <a href="../confirmation/confirmation_list.html"><span class="icon">🎉</span><span>Confirmation</span></a>
+        <a href="../confirmation/confirmation_generate.html"><span class="icon">📄</span><span>Generate Letter</span></a>
+        <div class="nav-label">Templates</div>
+        <a href="../templates/template_list.html"><span class="icon">📋</span><span>Letter Templates</span></a>
+        <div class="nav-label">Reports</div>
+        <a href="../reports/probation_summary.html"><span class="icon">📈</span><span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#"><span class="icon">⚙️</span><span>Settings</span></a>
+        <a href="#"><span class="icon">🚪</span><span>Logout</span></a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div class="page-title-area">
+            <h1>Recruitment Pipeline</h1>
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Recruitment / Pipeline</div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">HR</div>
+                <div><div class="user-name">Admin User</div><div class="user-role">HR Manager</div></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon blue">📋</div><div class="stat-info"><h3>8</h3><p>Open Positions</p></div></div>
+            <div class="stat-card"><div class="stat-icon green">📥</div><div class="stat-info"><h3>24</h3><p>Applications</p></div></div>
+            <div class="stat-card"><div class="stat-icon yellow">🤝</div><div class="stat-info"><h3>6</h3><p>Interviews Scheduled</p></div></div>
+            <div class="stat-card"><div class="stat-icon red">✅</div><div class="stat-info"><h3>3</h3><p>Offers Sent</p></div></div>
+        </div>
+
+        <!-- Kanban-style pipeline -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#e8f0fe;font-weight:600;font-size:13px">📥 New Applications (8)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Sarah Chen</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Sr. Developer | Applied Jul 06</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Mark Taylor</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Data Analyst | Applied Jul 05</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Lisa Wang</div>
+                        <div style="font-size:11px;color:var(--gray-500)">UX Designer | Applied Jul 04</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#fef7e0;font-weight:600;font-size:13px">🤝 Interview (6)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">David Kim</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Developer | Jul 08 10:00 AM</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Rachel Green</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Marketing | Jul 08 2:00 PM</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Tom Nguyen</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Analyst | Jul 09 11:00 AM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#e6f4ea;font-weight:600;font-size:13px">✅ Selected (4)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Emily Park</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Designer | Ready for Offer</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">James Lee</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Developer | Ready for Offer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#fce8e6;font-weight:600;font-size:13px">❌ Rejected (6)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Alex Brown</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Skills mismatch</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Nina Patel</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Withdrew application</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Positions Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Open Positions</h2>
+                <a href="#" class="btn btn-primary btn-sm" onclick="alert('New requisition form - coming in production.')">+ New Requisition</a>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Position</th><th>Department</th><th>Headcount</th><th>Filled</th><th>Status</th><th>Priority</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Senior Developer</strong></td><td>Engineering</td><td>3</td><td>1</td><td><span class="badge badge-in-progress">Active</span></td><td><span class="badge badge-terminate">High</span></td><td><button class="btn btn-sm btn-primary">View</button></td></tr>
+                            <tr><td><strong>Data Analyst</strong></td><td>Finance</td><td>2</td><td>0</td><td><span class="badge badge-in-progress">Active</span></td><td><span class="badge badge-extend">Medium</span></td><td><button class="btn btn-sm btn-primary">View</button></td></tr>
+                            <tr><td><strong>UX Designer</strong></td><td>Design</td><td>1</td><td>0</td><td><span class="badge badge-pending">Draft</span></td><td><span class="badge badge-extend">Low</span></td><td><button class="btn btn-sm btn-primary">View</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
